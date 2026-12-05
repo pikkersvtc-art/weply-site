@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEPLY, portage salarial pour freelances IT</title>
+<meta name="description" content="Portage salarial pour freelances IT : gardez vos clients et votre TJM, profitez d'un CDI. 4 % du CA, plafonnés à 390 € par mois. Diagnostic gratuit en 30 minutes.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#101828;background:#ffffff}
+a{color:#0B6B4A}a:hover{color:#084F37}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+input{font:inherit}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div style="display: flex; flex-direction: column">
+
+<header style="position: sticky; top: 0; z-index: 10; background: #ffffff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 6%; border-bottom: 1px solid #E4E7EC">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">WEPLY</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 500; font-size: 15px">
+<a href="#simulateur" style="padding: 12px 0; color: #344054; text-decoration: none">Simulateur</a>
+<a href="#tarif" style="padding: 12px 0; color: #344054; text-decoration: none">Tarif</a>
+<a href="#comparatif" style="padding: 12px 0; color: #344054; text-decoration: none">Comparatif</a>
+<a href="#faq" style="padding: 12px 0; color: #344054; text-decoration: none">FAQ</a>
+</nav>
+<a href="#rdv" style="display: inline-block; padding: 12px 20px; background: #0B6B4A; color: #ffffff; border-radius: 8px; font-weight: 600; text-decoration: none">Prendre rendez-vous</a>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 72px 6% 80px; background: #0E1B2C; color: #ffffff; align-items: center">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7FD6B4">Portage salarial pour les métiers de l'IT</div>
+<h1 style="margin: 0; font-size: clamp(36px, 5.2vw, 62px); line-height: 1.05; font-weight: 700">Vivez en freelance. Profitez d'un CDI.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D0D5DD; max-width: 600px">Vous gardez vos clients, vos missions et votre TJM. WEPLY facture, vous verse un salaire et s'occupe de tout le reste : zéro compta, zéro paperasse, et la protection sociale d'un salarié.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; font-size: 16px; color: #ffffff">
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD6B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Contrat de travail en CDI</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD6B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Chômage et retraite de salarié</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD6B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Aucun plafond de chiffre d'affaires</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD6B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Frais plafonnés à 390 € par mois</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="#rdv" style="display: inline-block; padding: 16px 26px; background: #7FD6B4; color: #0E1B2C; border-radius: 8px; font-weight: 600; font-size: 17px; text-decoration: none">Réserver mon diagnostic gratuit</a>
+<span style="font-size: 14px; color: #D0D5DD">30 min en visio · sans engagement</span>
+</div>
+</div>
+
+<div id="simulateur" style="flex: 1 1 380px; min-width: 0; background: #ffffff; color: #101828; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 24px">Simulez votre salaire</h2>
+<span style="font-size: 14px; color: #475467">Deux curseurs, une estimation immédiate.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="tjm" style="display: flex; justify-content: space-between; font-weight: 500"><span>Votre TJM</span><span id="tjmLabel"></span></label>
+<input id="tjm" type="range" min="300" max="1200" step="10" value="550" style="width: 100%; height: 44px; accent-color: #0B6B4A">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="jours" style="display: flex; justify-content: space-between; font-weight: 500"><span>Jours facturés par mois</span><span id="joursLabel"></span></label>
+<input id="jours" type="range" min="8" max="22" step="1" value="18" style="width: 100%; height: 44px; accent-color: #0B6B4A">
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #E4E7EC; color: #475467">
+<div style="display: flex; justify-content: space-between"><span>Chiffre d'affaires mensuel HT</span><span style="font-weight: 600; color: #101828" id="caLabel"></span></div>
+<div style="display: flex; justify-content: space-between"><span>Frais WEPLY</span><span style="font-weight: 600; color: #101828" id="fraisLabel"></span></div>
+</div>
+<div style="background: #EEF6F2; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; color: #344054">Net mensuel estimé, avant impôt sur le revenu</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #0B6B4A" id="netLabel"></span>
+</div>
+<a href="#rdv" style="display: block; text-align: center; padding: 14px 20px; background: #0B6B4A; color: #ffffff; border-radius: 8px; font-weight: 600; text-decoration: none">Recevoir ma simulation exacte</a>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #475467">Estimation indicative, cotisations et frais de gestion déduits. Votre simulation exacte vous est remise par écrit après le diagnostic.</p>
+</div>
+</section>
+
+<section style="padding: 32px 6%; background: #F5F7F6; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-weight: 600; color: #344054">
+<span>Compatible micro-entreprise, SASU, EURL</span>
+<span>Garantie financière légale</span>
+<span>Convention collective du portage</span>
+<span>Sans frais d'entrée ni de sortie</span>
+</section>
+
+<section style="padding: 80px 6%; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15">Vous vous reconnaissez ?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #475467">Développeurs, data, DevOps, cloud, cybersécurité, chefs de projet : le portage répond à quatre situations qu'on retrouve chez presque tous les freelances IT.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
+<div style="border: 1px solid #E4E7EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #0B6B4A">Micro-entreprise</span>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25">Vous allez dépasser le plafond</h3>
+<p style="margin: 0; line-height: 1.55; color: #475467">Passez votre activité en portage sans créer de société. Plus de plafond, plus de TVA à gérer vous-même.</p>
+</div>
+<div style="border: 1px solid #E4E7EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #0B6B4A">SASU ou EURL</span>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25">La gestion vous coûte du temps</h3>
+<p style="margin: 0; line-height: 1.55; color: #475467">Expert-comptable, bilans, déclarations : gardez votre structure en sommeil ou fermez-la, et ne gérez plus qu'une facture.</p>
+</div>
+<div style="border: 1px solid #E4E7EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #0B6B4A">Salarié aujourd'hui</span>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25">Vous lancez votre première mission</h3>
+<p style="margin: 0; line-height: 1.55; color: #475467">Démarrez sans statut à créer. Vous restez salarié, vous cotisez au chômage et à la retraite comme avant.</p>
+</div>
+<div style="border: 1px solid #E4E7EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #0B6B4A">Projet immobilier</span>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25">Vous voulez emprunter ou louer</h3>
+<p style="margin: 0; line-height: 1.55; color: #475467">Un CDI et des bulletins de paie : le dossier que les banques et les propriétaires connaissent.</p>
+</div>
+</div>
+</section>
+
+<section id="comparatif" style="padding: 80px 6%; background: #F5F7F6; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15">Portage, micro ou SASU : le match</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #475467">Ce qui change concrètement pour vous, ligne par ligne.</p>
+</div>
+<div style="overflow-x: auto; background: #ffffff; border-radius: 14px; border: 1px solid #E4E7EC">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px">
+<thead>
+<tr style="text-align: left">
+<th scope="col" style="padding: 18px 20px; border-bottom: 1px solid #E4E7EC; color: #475467; font-weight: 500"></th>
+<th scope="col" style="padding: 18px 20px; border-bottom: 1px solid #E4E7EC; background: #0B6B4A; color: #ffffff; font-family: 'Space Grotesk', sans-serif">Portage WEPLY</th>
+<th scope="col" style="padding: 18px 20px; border-bottom: 1px solid #E4E7EC; font-family: 'Space Grotesk', sans-serif">Micro-entreprise</th>
+<th scope="col" style="padding: 18px 20px; border-bottom: 1px solid #E4E7EC; font-family: 'Space Grotesk', sans-serif">SASU</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Plafond de chiffre d'affaires</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Aucun</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Oui</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Aucun</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Comptabilité et déclarations</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Aucune</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Allégées</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Complètes, expert-comptable</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Assurance chômage</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Oui</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Non</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Non</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Retraite</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Régime salarié, cadre</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Faible</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Selon votre rémunération</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Mutuelle et prévoyance</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Incluses</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">À votre charge</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">À votre charge</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 16px 20px; font-weight: 500">Contrat de travail et bulletins</th><td style="padding: 16px 20px; background: #EEF6F2; font-weight: 600">Oui</td><td style="padding: 16px 20px">Non</td><td style="padding: 16px 20px">Non</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="tarif" style="padding: 80px 6%; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15">Un tarif simple, plafonné</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #475467">Plus vous facturez, moins le portage vous coûte en proportion : au-delà de 9 750 € de chiffre d'affaires mensuel, vous payez 390 €, quoi qu'il arrive.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #475467">Pas de frais d'entrée, pas de frais de sortie, pas d'engagement de durée.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; border: 2px solid #0B6B4A; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; font-weight: 600; color: #0B6B4A">Portage CDI</span>
+<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 700">4 %</span><span style="color: #475467">du CA HT</span></div>
+<span style="font-weight: 600">Plafonnés à 390 € par mois</span>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: #344054">
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Contrat de travail et bulletins de paie</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Contrat commercial avec votre client</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Facturation et relances</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Mutuelle et prévoyance d'entreprise</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Frais professionnels remboursés</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Compte d'activité détaillé chaque mois</li>
+</ul>
+<a href="#rdv" style="display: block; text-align: center; padding: 16px 24px; background: #0B6B4A; color: #ffffff; border-radius: 8px; font-weight: 600; font-size: 17px; text-decoration: none">Réserver mon diagnostic</a>
+</div>
+</section>
+
+<section style="padding: 80px 6%; background: #0E1B2C; color: #ffffff; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px)">Comment ça marche</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #7FD6B4">1</span><h3 style="margin: 0; font-size: 21px">Diagnostic de 30 minutes</h3><p style="margin: 0; line-height: 1.55; color: #D0D5DD">En visio. Statut actuel, TJM, clients, projets : on fait le point sur votre situation.</p></li>
+<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #7FD6B4">2</span><h3 style="margin: 0; font-size: 21px">Simulation écrite</h3><p style="margin: 0; line-height: 1.55; color: #D0D5DD">Vous recevez votre net estimé, les hypothèses de calcul et le détail des frais.</p></li>
+<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #7FD6B4">3</span><h3 style="margin: 0; font-size: 21px">Signature et démarrage</h3><p style="margin: 0; line-height: 1.55; color: #D0D5DD">Contrat de travail et contrat client signés à distance. Vous démarrez votre mission, on s'occupe du reste.</p></li>
+</ol>
+</section>
+
+<section id="faq" style="padding: 80px 6%; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px)">Questions fréquentes</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px">
+<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Qui peut passer en portage ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Toute personne qui trouve elle-même ses clients et justifie d'un Bac +2 ou de trois ans d'expérience dans son métier. C'est le cas de la grande majorité des freelances IT.</p></details>
+<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Combien ça coûte ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">4 % de votre chiffre d'affaires HT, plafonnés à 390 € par mois. Aucun frais d'entrée ni de sortie, aucun engagement de durée.</p></details>
+<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Est-ce que vous trouvez les missions ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Non. Vous négociez votre mission et votre tarif directement avec votre client. WEPLY porte le contrat, la facturation et votre salaire.</p></details>
+<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Puis-je garder ma micro-entreprise ou ma SASU ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Oui, le portage peut se cumuler avec un autre statut, par exemple pour la part d'activité qui dépasse le plafond de la micro. On regarde ensemble pendant le diagnostic si le cumul a du sens dans votre cas.</p></details>
+<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Mon salaire est-il garanti ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">La loi impose à toute société de portage une garantie financière qui couvre les salaires et les cotisations en cas de défaillance.</p></details>
+<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Que se passe-t-il entre deux missions ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Vous restez rattaché à WEPLY sans frais tant que vous ne facturez pas. Selon votre contrat, vous pouvez aussi ouvrir des droits au chômage.</p></details>
+<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Puis-je partir quand je veux ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Oui. Il n'y a ni durée minimale ni frais de sortie.</p></details>
+</div>
+</section>
+
+<section id="rdv" style="padding: 80px 6%; background: #0E1B2C; color: #ffffff; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px)">Réservez votre diagnostic gratuit</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #D0D5DD">30 minutes en visio, sans engagement. Vous repartez avec une simulation écrite de votre net.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; background: #ffffff; color: #101828; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 20px">Ce que vous recevez</h3>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5; color: #344054"><li>Un échange de 30 minutes en visio</li><li>Votre net estimé, par écrit, avec les hypothèses de calcul</li><li>Le détail des frais : 4 %, plafonnés à 390 € par mois</li></ul>
+<a href="https://calendly.com/rh-pikkers/diagnostic-freelance-it-weply?utm_source=landing-weply" style="display: block; text-align: center; padding: 16px 24px; background: #0B6B4A; color: #ffffff; border-radius: 8px; font-weight: 600; font-size: 17px; text-decoration: none">Choisir mon créneau</a>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #475467">Vous laissez vos coordonnées sur la page de réservation. Elles servent uniquement à préparer le rendez-vous.</p>
+</div>
+</section>
+
+<footer style="padding: 32px 6%; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 14px; color: #475467">
+<span>WEPLY SAS · 66 avenue des Champs-Élysées, 75008 Paris · SIREN 944 952 472</span>
+<a href="mailto:contact@weply.eu">contact@weply.eu</a>
+<a href="mentions-legales.html">Mentions légales et confidentialité</a>
+</footer>
+
+</div>
+<script>
+(function(){
+  function fmt(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
+  var t=document.getElementById('tjm'), j=document.getElementById('jours');
+  function set(id,v){document.getElementById(id).textContent=v;}
+  function up(){
+    var tjm=+t.value, jours=+j.value, ca=tjm*jours, frais=Math.min(ca*0.04,390);
+    set('tjmLabel',fmt(tjm)); set('joursLabel',jours+' jours'); set('caLabel',fmt(ca));
+    set('fraisLabel',fmt(frais)); set('netLabel',fmt(ca*0.5)+' à '+fmt(ca*0.55));
+  }
+  t.addEventListener('input',up); j.addEventListener('input',up); up();
+})();
+</script>
+</body>
+</html>
