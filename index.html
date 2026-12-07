@@ -3,214 +3,683 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WEPLY, portage salarial pour freelances IT</title>
-<meta name="description" content="Portage salarial pour freelances IT : gardez vos clients et votre TJM, profitez d'un CDI. 4 % du CA, plafonnés à 390 € par mois. Diagnostic gratuit en 30 minutes.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<title>WEPLY, le portage salarial IT qui garantit votre net et vos droits</title>
+<meta name="description" content="Portage salarial pour freelances IT : CDI, chômage et retraite sur 100 % du salaire, 4 % de frais plafonnés à 390 € par mois. Simulez votre net en 10 secondes.">
+<meta property="og:title" content="WEPLY, le portage IT qui garantit votre net et vos droits">
+<meta property="og:description" content="Votre net garanti par contrat. Vos droits sur chaque euro. 4 % de frais, plafonnés à 390 € par mois.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://weply.eu/">
+<meta name="theme-color" content="#0E1726">
+<link rel="canonical" href="https://weply.eu/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%230E1726%27/%3E%3Cpath d=%27M8 11l3.5 11L16 13l4.5 9L24 11%27 fill=%27none%27 stroke=%27%237B93FF%27 stroke-width=%272.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:#101828;background:#ffffff}
-a{color:#0B6B4A}a:hover{color:#084F37}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
-input{font:inherit}
+:root{
+  --bg:#F4F3F0;--surface:#fff;--ink:#0E1726;--muted:#4A5466;--line:#E3E1DB;--line2:#ECEAE4;--tint:#F7F6F3;
+  --accent:#7B93FF;--accent-ink:#2F49C8;--accent-soft:#E8ECFF;--mint:#57EDA3;--violet:#B79BFF;
+  --glow:rgba(123,147,255,.55);--glow-soft:rgba(123,147,255,.32);
+  --r:18px;--pad:6%;
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-ink)}a:hover{color:#1E3399}
+h1,h2,h3{letter-spacing:-.025em;margin:0}
+p{margin:0}
+img,svg{display:block}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.dark .eyebrow{color:var(--accent)}
+.h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;font-weight:700}
+.lead{font-size:18px;line-height:1.6;color:var(--muted)}
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:#C6CEDB}
+.grad{background:linear-gradient(100deg,#7B93FF 0%,#B79BFF 45%,#57EDA3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 8s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:10px;padding:17px 28px;border-radius:10px;font-weight:600;font-size:17px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s;min-height:48px}
+.btn-primary{background:var(--accent);color:var(--ink);box-shadow:0 0 0 1.5px var(--glow),0 14px 40px var(--glow-soft)}
+.btn-primary:hover{color:var(--ink);transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--glow),0 20px 50px var(--glow)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 30px rgba(14,23,38,.08)}
+.btn-dark{background:var(--ink);color:#fff;padding:12px 20px;font-size:15px;border-radius:9px}
+.btn-dark:hover{color:#fff;transform:translateY(-1px)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px var(--pad);background:rgba(244,243,240,.72);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,padding .3s}
+header.top.scrolled{border-color:var(--line);padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:21px;letter-spacing:-.02em;padding:6px 0}
+.brand:hover{color:var(--ink)}
+nav.main{display:flex;flex-wrap:wrap;gap:2px 24px;font-weight:500;font-size:15px}
+nav.main a{padding:12px 0;color:var(--muted);text-decoration:none;position:relative}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav.main a:hover{color:var(--ink)}nav.main a:hover::after{transform:scaleX(1)}
+@media(max-width:760px){nav.main{display:none}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:64px var(--pad) 96px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(14,23,38,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(14,23,38,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 16s ease-in-out infinite}
+.blob.b1{width:520px;height:520px;background:#AAB8FF;top:-160px;right:-80px}
+.blob.b2{width:420px;height:420px;background:#CFF7E5;bottom:-140px;left:-120px;animation-delay:-5s}
+.blob.b3{width:300px;height:300px;background:#E2D7FF;top:30%;left:38%;animation-delay:-9s;opacity:.45}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.06)}66%{transform:translate(-30px,25px) scale(.96)}}
+.hero-grid{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hero-copy{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.pill{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:7px 14px 7px 7px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);backdrop-filter:blur(6px)}
+.pill b{padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(87,237,163,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(87,237,163,0)}100%{box-shadow:0 0 0 0 rgba(87,237,163,0)}}
+.hero h1{font-size:clamp(42px,6.2vw,80px);line-height:1;font-weight:700;letter-spacing:-.035em}
+.hero .lead{font-size:19px;max-width:600px}
+.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 24px;font-size:16px;font-weight:500}
+.checks li{display:flex;gap:10px;align-items:center}
+.ck{flex:none;width:22px;height:22px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* simulateur + cartes flottantes */
+.sim-zone{flex:1 1 420px;min-width:0;position:relative}
+.sim{position:relative;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:20px;box-shadow:0 40px 90px rgba(14,23,38,.14)}
+.sim-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sim h2{font-size:24px;font-weight:700}
+.live{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:600;white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--accent-ink);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{display:flex;justify-content:space-between;font-weight:500}
+.field label b{font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent-ink) var(--p,40%),#E3E1DB var(--p,40%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#E3E1DB}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent-ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:2px solid var(--accent-ink);box-shadow:0 4px 12px rgba(47,73,200,.35);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--accent-ink);box-shadow:0 4px 12px rgba(47,73,200,.35)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px;border-radius:8px}
+.rows{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--line2);color:var(--muted);font-size:15px}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.net{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:4px}
+.net::after{content:"";position:absolute;inset:-40% -10% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(123,147,255,.45),transparent 65%)}
+.net span{font-size:14px;color:#A9B4C6;position:relative;z-index:1}
+.net strong{font-size:42px;font-weight:700;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.are{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:16px;background:var(--tint);border:1px solid var(--line2)}
+.are>span{font-size:14px;font-weight:600}
+.bar-row{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.bar-row div:first-child{display:flex;justify-content:space-between;gap:12px}.bar-row b{white-space:nowrap}
+.track{height:10px;border-radius:6px;background:#E3E1DB;overflow:hidden}
+.fill{height:10px;border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fill.w{background:linear-gradient(90deg,var(--accent),var(--violet))}
+.fill.b{background:#8A93A3}
+.small{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.fcard{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(14,23,38,.14);font-size:14px;white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.fcard .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.fcard small{display:block;color:var(--muted);font-size:12px}
+.fcard b{font-size:15px}
+.fc1{top:-22px;left:-46px}
+.fc2{top:300px;right:-58px;animation-delay:-2s}
+.fc3{bottom:-26px;left:-30px;animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:1100px){.fcard{display:none}}
+
+/* marquee */
+.marquee{position:relative;overflow:hidden;padding:22px 0;background:var(--ink);color:#E9EDF5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq-track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.mq-track span{display:flex;align-items:center;gap:44px;white-space:nowrap}
+.mq-track span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.trust{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px;padding:26px var(--pad);font-weight:500;font-size:15px;border-bottom:1px solid var(--line)}
+.trust span{display:flex;gap:10px;align-items:center}
+
+/* bento */
+section.sec{padding:104px var(--pad)}
+.sec-head{display:flex;flex-direction:column;gap:14px;max-width:820px;margin-bottom:48px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(14,23,38,.10);border-color:#D5D2CA}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(123,147,255,.13),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card h3{font-size:22px;font-weight:700}
+.card p{line-height:1.55;color:var(--muted)}
+.card.darkc{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.darkc p{color:#C6CEDB}
+.c-3{grid-column:span 3}.c-2{grid-column:span 2}.c-4{grid-column:span 4}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.c-3,.c-2,.c-4{grid-column:span 1}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}}
+.vis{padding:18px;background:var(--tint);border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:14px;font-weight:600;transition:transform .2s}
+.card:hover .chip{transform:translateY(-2px)}
+.card:hover .chip:nth-child(2n){transform:translateY(2px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid3 span{padding:12px 6px;text-align:center;border-radius:10px;background:var(--tint);font-size:14px;font-weight:600;position:relative}
+.grid3 span::after{content:"✓";position:absolute;top:4px;right:7px;font-size:11px;color:var(--accent-ink);opacity:0;transition:opacity .3s}
+.card:hover .grid3 span::after{opacity:1}
+.big{font-size:64px;font-weight:700;letter-spacing:-.04em;color:var(--accent);line-height:1}
+.payslip{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:14px 16px;font-size:13.5px;box-shadow:0 12px 30px rgba(14,23,38,.06);transform:rotate(-1.5deg);transition:transform .4s}
+.card:hover .payslip{transform:rotate(0deg) scale(1.02)}
+.payslip .ph{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px dashed var(--line);font-weight:700}
+.payslip .pr{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted)}
+.payslip .pt{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line2);font-weight:700;color:var(--ink)}
+.timeline{display:flex;flex-direction:column}
+.timeline div{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14px;border-top:1px solid var(--line2)}
+.timeline div:first-child{border-top:0}
+.timeline i{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+.timeline .now i{background:var(--mint);box-shadow:0 0 0 4px rgba(87,237,163,.25)}
+
+/* dashboard mockup */
+.showcase{position:relative;overflow:hidden;padding:104px var(--pad)}
+.showcase .sec-head{margin-left:auto;margin-right:auto;text-align:center;align-items:center}
+.mock{position:relative;max-width:1080px;margin:0 auto;border-radius:22px;background:#0B1322;padding:10px;box-shadow:0 60px 120px rgba(14,23,38,.35),0 0 0 1px rgba(255,255,255,.06) inset;transform:perspective(1600px) rotateX(10deg) scale(.96);transform-origin:50% 100%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.mock.in{transform:perspective(1600px) rotateX(0) scale(1)}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:#2A3448}
+.mock-bar span{margin-left:14px;padding:6px 14px;border-radius:8px;background:#151F33;color:#8A96AD;font-size:12.5px}
+.mock-body{color:var(--ink);display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;background:#F7F6F3;border-radius:14px;overflow:hidden;min-height:420px}
+.mock-side{background:#fff;border-right:1px solid var(--line2);padding:20px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.mock-side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:var(--muted);text-decoration:none}
+.mock-side a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.mock-main{padding:24px;display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.kpi small{color:var(--muted);font-size:12px}
+.kpi b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:12px;color:#0B6B4A;font-weight:600}
+.chart{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.chart-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.chart-head span{color:var(--muted);font-weight:500}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px}
+.bars div{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--accent),#9FB0FF);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bars div.cur{background:linear-gradient(180deg,var(--mint),#9FF3C9)}
+.months{display:flex;gap:10px;font-size:11.5px;color:var(--muted)}
+.months span{flex:1;text-align:center}
+.notif{color:var(--ink);position:absolute;right:-18px;bottom:70px;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(14,23,38,.25);font-size:14px;animation:bob 6s ease-in-out infinite}
+.notif .ic{width:34px;height:34px;border-radius:10px;background:#E3F7EE;display:grid;place-items:center}
+.notif small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:860px){.mock-body{grid-template-columns:1fr}.mock-side{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.notif{display:none}}
+
+/* exemple */
+.example{display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:44px}
+.example .tag{align-self:flex-start;padding:6px 12px;border-radius:7px;background:var(--tint);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
+.ex-l{flex:999 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.ex-r{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.versus{display:flex;flex-direction:column;gap:16px}
+.vs-row{display:flex;flex-direction:column;gap:8px}
+.vs-row div:first-child{display:flex;justify-content:space-between;font-size:15px}
+.vs-row b{font-size:22px;letter-spacing:-.02em}
+.vs-track{height:16px;border-radius:9px;background:var(--tint);overflow:hidden}
+.vs-fill{height:16px;border-radius:9px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini div{padding:16px;border-radius:14px;background:var(--tint);display:flex;flex-direction:column;gap:4px}
+.mini small{color:var(--muted);font-size:13px}
+.mini b{font-size:24px;letter-spacing:-.02em}
+
+/* table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:#fff}
+table{width:100%;min-width:780px;border-collapse:collapse;font-size:16px}
+th,td{padding:18px 22px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{font-weight:700}
+thead th.us{background:var(--ink);color:#fff}
+tbody th{font-weight:500}
+td.us{background:var(--accent-soft);font-weight:600}
+td{color:var(--muted)}
+td.us{color:var(--ink)}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:#FBFAF8}
+
+/* qui */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.who .card .ico{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center}
+.label{align-self:flex-start;padding:5px 10px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:600}
+
+/* questions */
+.qs{display:flex;flex-wrap:wrap;gap:48px}
+.qs-l{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.qs ol{flex:1 1 480px;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:q}
+.qs li{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);line-height:1.5;transition:background .3s,transform .3s,border-color .3s}
+.qs li:hover{background:rgba(123,147,255,.12);border-color:rgba(123,147,255,.45);transform:translateX(6px)}
+.qs li::before{counter-increment:q;content:counter(q);font-size:24px;font-weight:700;color:var(--accent);min-width:28px}
+.dark-sec{position:relative;overflow:hidden}
+.dark-sec .glowball{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(123,147,255,.28),transparent 60%);top:-260px;right:-200px;pointer-events:none}
+
+/* tarif */
+.price{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.price-l{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.ref{display:flex;align-items:center;gap:16px;padding:20px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.ref .ico{width:46px;height:46px;border-radius:13px;background:#E3F7EE;display:grid;place-items:center;flex:none}
+.price-card{position:relative;flex:1 1 400px;min-width:0;background:#fff;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:22px;box-shadow:0 40px 90px rgba(14,23,38,.12)}
+.price-card::before{content:"";position:absolute;inset:0;border-radius:24px;padding:2px;background:linear-gradient(130deg,var(--accent),var(--violet),var(--mint),var(--accent));background-size:300% 300%;animation:shine 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.price-card .p{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price-card .p b{font-size:68px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.plist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;color:#2A3445}
+.plist li{display:flex;gap:10px;align-items:center}
+
+/* faq */
+.faq{display:flex;flex-wrap:wrap;gap:48px}
+.faq-l{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.faq-r{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--tint);transition:background .3s,border-color .3s}
+details[open]{background:#fff;border-color:#D5D2CA}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font-weight:600;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .3s}
+details[open] summary .pm{transform:rotate(45deg);background:var(--accent-soft)}
+details p{padding:0 24px 22px;line-height:1.65;color:var(--muted)}
+
+/* rdv */
+.rdv{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.rdv-l{flex:999 1 400px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.rdv-l h2{font-size:clamp(34px,4.6vw,60px);line-height:1.02;font-weight:700}
+.rdv-card{flex:1 1 380px;min-width:0;background:#fff;color:var(--ink);border-radius:22px;padding:34px;display:flex;flex-direction:column;gap:18px;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.rdv-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;line-height:1.5;color:#2A3445}
+.rdv-card li{display:flex;gap:10px;align-items:flex-start}
+
+footer{padding:36px var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;font-size:14px;color:var(--muted)}
+footer a{padding:12px 0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.40s}
+.no-js .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.mock{transform:none}}
 </style>
 </head>
-<body>
-<div style="display: flex; flex-direction: column">
+<body class="no-js">
 
-<header style="position: sticky; top: 0; z-index: 10; background: #ffffff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 6%; border-bottom: 1px solid #E4E7EC">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">WEPLY</div>
-<nav style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 500; font-size: 15px">
-<a href="#simulateur" style="padding: 12px 0; color: #344054; text-decoration: none">Simulateur</a>
-<a href="#tarif" style="padding: 12px 0; color: #344054; text-decoration: none">Tarif</a>
-<a href="#comparatif" style="padding: 12px 0; color: #344054; text-decoration: none">Comparatif</a>
-<a href="#faq" style="padding: 12px 0; color: #344054; text-decoration: none">FAQ</a>
+<header class="top" id="hdr">
+<a class="brand" href="#top" aria-label="WEPLY, retour en haut">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0E1726"/><path d="M8 11l3.5 11L16 13l4.5 9L24 11" fill="none" stroke="#7B93FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+WEPLY
+</a>
+<nav class="main" aria-label="Navigation principale">
+<a href="#simulateur">Simulateur</a>
+<a href="#droits">Vos droits</a>
+<a href="#espace">Votre espace</a>
+<a href="#comparatif">Comparatif</a>
+<a href="#tarif">Tarif</a>
+<a href="#faq">FAQ</a>
 </nav>
-<a href="#rdv" style="display: inline-block; padding: 12px 20px; background: #0B6B4A; color: #ffffff; border-radius: 8px; font-weight: 600; text-decoration: none">Prendre rendez-vous</a>
+<a class="btn btn-dark" href="#rdv">Diagnostic gratuit</a>
 </header>
 
-<section style="display: flex; flex-wrap: wrap; gap: 48px; padding: 72px 6% 80px; background: #0E1B2C; color: #ffffff; align-items: center">
-<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7FD6B4">Portage salarial pour les métiers de l'IT</div>
-<h1 style="margin: 0; font-size: clamp(36px, 5.2vw, 62px); line-height: 1.05; font-weight: 700">Vivez en freelance. Profitez d'un CDI.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D0D5DD; max-width: 600px">Vous gardez vos clients, vos missions et votre TJM. WEPLY facture, vous verse un salaire et s'occupe de tout le reste : zéro compta, zéro paperasse, et la protection sociale d'un salarié.</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; font-size: 16px; color: #ffffff">
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD6B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Contrat de travail en CDI</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD6B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Chômage et retraite de salarié</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD6B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Aucun plafond de chiffre d'affaires</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD6B4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Frais plafonnés à 390 € par mois</li>
+<main id="top">
+
+<section class="hero">
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+<div class="blob b3" aria-hidden="true"></div>
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="pill rv"><b>Portage salarial</b><span class="dot" aria-hidden="true"></span>Pour les freelances de l'IT</div>
+<h1 class="rv d1">Votre net garanti par contrat. <span class="grad">Vos droits sur chaque euro.</span></h1>
+<p class="lead rv d2">Vous gardez vos clients, vos missions et votre TJM. WEPLY facture, vous verse un vrai salaire et s'occupe du reste. Aucune part de votre revenu laissée à la décision de quelqu'un d'autre : tout est écrit, et tout cotise.</p>
+<ul class="checks rv d3">
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CDI de portage, encadré par la loi</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chômage et retraite sur 100 % du salaire</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 % de frais, plafonnés à 390 €/mois</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans frais d'entrée ni de sortie</li>
 </ul>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-<a href="#rdv" style="display: inline-block; padding: 16px 26px; background: #7FD6B4; color: #0E1B2C; border-radius: 8px; font-weight: 600; font-size: 17px; text-decoration: none">Réserver mon diagnostic gratuit</a>
-<span style="font-size: 14px; color: #D0D5DD">30 min en visio · sans engagement</span>
+<div class="cta-row rv d4">
+<a class="btn btn-primary" href="#simulateur">Estimer mon net
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn-ghost" href="#droits">Pourquoi vos droits comptent</a>
 </div>
 </div>
 
-<div id="simulateur" style="flex: 1 1 380px; min-width: 0; background: #ffffff; color: #101828; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h2 style="margin: 0; font-size: 24px">Simulez votre salaire</h2>
-<span style="font-size: 14px; color: #475467">Deux curseurs, une estimation immédiate.</span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="tjm" style="display: flex; justify-content: space-between; font-weight: 500"><span>Votre TJM</span><span id="tjmLabel"></span></label>
-<input id="tjm" type="range" min="300" max="1200" step="10" value="550" style="width: 100%; height: 44px; accent-color: #0B6B4A">
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="jours" style="display: flex; justify-content: space-between; font-weight: 500"><span>Jours facturés par mois</span><span id="joursLabel"></span></label>
-<input id="jours" type="range" min="8" max="22" step="1" value="18" style="width: 100%; height: 44px; accent-color: #0B6B4A">
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #E4E7EC; color: #475467">
-<div style="display: flex; justify-content: space-between"><span>Chiffre d'affaires mensuel HT</span><span style="font-weight: 600; color: #101828" id="caLabel"></span></div>
-<div style="display: flex; justify-content: space-between"><span>Frais WEPLY</span><span style="font-weight: 600; color: #101828" id="fraisLabel"></span></div>
-</div>
-<div style="background: #EEF6F2; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 14px; color: #344054">Net mensuel estimé, avant impôt sur le revenu</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #0B6B4A" id="netLabel"></span>
-</div>
-<a href="#rdv" style="display: block; text-align: center; padding: 14px 20px; background: #0B6B4A; color: #ffffff; border-radius: 8px; font-weight: 600; text-decoration: none">Recevoir ma simulation exacte</a>
-<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #475467">Estimation indicative, cotisations et frais de gestion déduits. Votre simulation exacte vous est remise par écrit après le diagnostic.</p>
-</div>
-</section>
+<div class="sim-zone rv d2" id="simulateur">
+<div class="fcard fc1" aria-hidden="true"><span class="ic" style="background:#E3F7EE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><small>Salaire de décembre</small><b>Virement émis</b></span></div>
+<div class="fcard fc2" aria-hidden="true"><span class="ic" style="background:#E8ECFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><span><small>Chômage et retraite</small><b>Cotisés sur 100 %</b></span></div>
+<div class="fcard fc3" aria-hidden="true"><span class="ic" style="background:#F2ECFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4BD8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg></span><span><small>Bulletin de paie</small><b>Disponible</b></span></div>
 
-<section style="padding: 32px 6%; background: #F5F7F6; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-weight: 600; color: #344054">
-<span>Compatible micro-entreprise, SASU, EURL</span>
-<span>Garantie financière légale</span>
-<span>Convention collective du portage</span>
-<span>Sans frais d'entrée ni de sortie</span>
-</section>
-
-<section style="padding: 80px 6%; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15">Vous vous reconnaissez ?</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #475467">Développeurs, data, DevOps, cloud, cybersécurité, chefs de projet : le portage répond à quatre situations qu'on retrouve chez presque tous les freelances IT.</p>
+<div class="sim">
+<div class="sim-head">
+<div><h2>Simulez votre salaire</h2><span class="small" style="font-size:14px">Et ce qu'il vous ouvre comme droits.</span></div>
+<span class="live"><i></i>En direct</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
-<div style="border: 1px solid #E4E7EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #0B6B4A">Micro-entreprise</span>
-<h3 style="margin: 0; font-size: 21px; line-height: 1.25">Vous allez dépasser le plafond</h3>
-<p style="margin: 0; line-height: 1.55; color: #475467">Passez votre activité en portage sans créer de société. Plus de plafond, plus de TVA à gérer vous-même.</p>
+<div class="field">
+<label for="tjm"><span>Votre TJM</span><b data-v="tjm">550 €</b></label>
+<input id="tjm" type="range" min="300" max="1200" step="10" value="550">
 </div>
-<div style="border: 1px solid #E4E7EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #0B6B4A">SASU ou EURL</span>
-<h3 style="margin: 0; font-size: 21px; line-height: 1.25">La gestion vous coûte du temps</h3>
-<p style="margin: 0; line-height: 1.55; color: #475467">Expert-comptable, bilans, déclarations : gardez votre structure en sommeil ou fermez-la, et ne gérez plus qu'une facture.</p>
+<div class="field">
+<label for="jours"><span>Jours facturés par mois</span><b data-v="jours">18 jours</b></label>
+<input id="jours" type="range" min="8" max="22" step="1" value="18">
 </div>
-<div style="border: 1px solid #E4E7EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #0B6B4A">Salarié aujourd'hui</span>
-<h3 style="margin: 0; font-size: 21px; line-height: 1.25">Vous lancez votre première mission</h3>
-<p style="margin: 0; line-height: 1.55; color: #475467">Démarrez sans statut à créer. Vous restez salarié, vous cotisez au chômage et à la retraite comme avant.</p>
+<div class="rows">
+<div><span>Chiffre d'affaires mensuel HT</span><b data-v="ca">9 900 €</b></div>
+<div><span>Frais WEPLY (4 %, plafond 390 €)</span><b data-v="frais">390 €</b></div>
+<div><span>Salaire brut, base de vos cotisations</span><b data-v="brut">6 559 €</b></div>
 </div>
-<div style="border: 1px solid #E4E7EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #0B6B4A">Projet immobilier</span>
-<h3 style="margin: 0; font-size: 21px; line-height: 1.25">Vous voulez emprunter ou louer</h3>
-<p style="margin: 0; line-height: 1.55; color: #475467">Un CDI et des bulletins de paie : le dossier que les banques et les propriétaires connaissent.</p>
+<div class="net"><span>Net mensuel estimé, avant impôt sur le revenu</span><strong data-v="net">≈ 5 116 €</strong></div>
+<div class="are">
+<span>Si votre mission s'arrête, allocation chômage indicative</span>
+<div class="bar-row"><div><b>Avec WEPLY</b><b style="color:#2F49C8" data-v="arew">≈ 3 687 €/mois</b></div><div class="track"><div class="fill w" style="width:100%"></div></div></div>
+<div class="bar-row" style="color:#4A5466"><div><span>Salaire de base de 3 000 € + bénéfices</span><b data-v="areb">≈ 1 687 €/mois</b></div><div class="track"><div class="fill b" id="baseBar" style="width:46%"></div></div></div>
+</div>
+<a class="btn btn-primary" href="#rdv" style="width:100%">Recevoir ma simulation exacte</a>
+<p class="small">Estimations indicatives. Le chômage est calculé selon les règles de France Travail, avant dégressivité, pour comparaison uniquement. Votre simulation exacte vous est remise par écrit après le diagnostic.</p>
+</div>
 </div>
 </div>
 </section>
 
-<section id="comparatif" style="padding: 80px 6%; background: #F5F7F6; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15">Portage, micro ou SASU : le match</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #475467">Ce qui change concrètement pour vous, ligne par ligne.</p>
+<div class="marquee" aria-label="Métiers accompagnés">
+<div class="mq-track">
+<span>Développement back-end</span><span>Front-end React</span><span>DevOps</span><span>Cloud AWS et Azure</span><span>Data engineering</span><span>Data science et IA</span><span>Cybersécurité</span><span>SAP et ERP</span><span>Salesforce</span><span>Product owner</span><span>Chef de projet IT</span><span>Architecte SI</span><span>QA et test</span><span>Mobile iOS et Android</span>
+<span aria-hidden="true">Développement back-end</span><span aria-hidden="true">Front-end React</span><span aria-hidden="true">DevOps</span><span aria-hidden="true">Cloud AWS et Azure</span><span aria-hidden="true">Data engineering</span><span aria-hidden="true">Data science et IA</span><span aria-hidden="true">Cybersécurité</span><span aria-hidden="true">SAP et ERP</span><span aria-hidden="true">Salesforce</span><span aria-hidden="true">Product owner</span><span aria-hidden="true">Chef de projet IT</span><span aria-hidden="true">Architecte SI</span><span aria-hidden="true">QA et test</span><span aria-hidden="true">Mobile iOS et Android</span>
 </div>
-<div style="overflow-x: auto; background: #ffffff; border-radius: 14px; border: 1px solid #E4E7EC">
-<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px">
-<thead>
-<tr style="text-align: left">
-<th scope="col" style="padding: 18px 20px; border-bottom: 1px solid #E4E7EC; color: #475467; font-weight: 500"></th>
-<th scope="col" style="padding: 18px 20px; border-bottom: 1px solid #E4E7EC; background: #0B6B4A; color: #ffffff; font-family: 'Space Grotesk', sans-serif">Portage WEPLY</th>
-<th scope="col" style="padding: 18px 20px; border-bottom: 1px solid #E4E7EC; font-family: 'Space Grotesk', sans-serif">Micro-entreprise</th>
-<th scope="col" style="padding: 18px 20px; border-bottom: 1px solid #E4E7EC; font-family: 'Space Grotesk', sans-serif">SASU</th>
-</tr>
-</thead>
+</div>
+
+<div class="trust">
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>Garantie financière légale</span>
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>Convention collective du portage</span>
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Compatible micro, SASU, EURL</span>
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Démarrage en 48 h</span>
+</div>
+
+<section class="sec" id="droits">
+<div class="sec-head">
+<span class="eyebrow rv">Ce qui est écrit dans votre contrat</span>
+<h2 class="h2 rv d1">Tout ce que le portage vous rapporte. Rien qui dépende d'un conseil d'administration.</h2>
+</div>
+<div class="bento">
+
+<div class="card c-3 rv">
+<div class="vis">
+<div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#4A5466">Salaire contractuel</span><b>100 %</b></div>
+<div class="track"><div class="fill w grow" data-w="100%" style="width:0"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:#4A5466">Part discrétionnaire</span><b>0 %</b></div>
+<div class="track"></div>
+</div>
+<h3>Un net garanti par contrat</h3>
+<p>Votre rémunération est un salaire, calculé selon une formule écrite. Pas de part de bénéfices versée « selon les résultats » ou au bon vouloir d'un conseil.</p>
+</div>
+
+<div class="card c-3 rv d1">
+<div class="payslip" aria-hidden="true">
+<div class="ph"><span>Bulletin de paie · Décembre</span><svg width="22" height="22" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0E1726"/><path d="M8 11l3.5 11L16 13l4.5 9L24 11" fill="none" stroke="#7B93FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="pr"><span>Salaire brut</span><span>6 559 €</span></div>
+<div class="pr"><span>Assurance chômage</span><span>cotisée ✓</span></div>
+<div class="pr"><span>Retraite cadre</span><span>cotisée ✓</span></div>
+<div class="pt"><span>Net à payer</span><span>5 116 €</span></div>
+</div>
+<h3>Tout cotise, sur 100 % du salaire</h3>
+<p>Vos droits au chômage et à la retraite se calculent sur tout ce que vous gagnez, pas sur un petit salaire de base.</p>
+</div>
+
+<div class="card c-2 rv">
+<div class="chips"><span class="chip">Chômage</span><span class="chip">Retraite cadre</span><span class="chip">Mutuelle</span><span class="chip">Prévoyance</span><span class="chip">Congés payés</span><span class="chip">Arrêt maladie</span><span class="chip">Formation</span></div>
+<h3>La protection d'un salarié</h3>
+<p>Sans démarche de votre part : tout est inclus dans votre contrat de travail.</p>
+</div>
+
+<div class="card c-2 rv d1">
+<div class="grid3"><span>Factures</span><span>Relances</span><span>TVA</span><span>URSSAF</span><span>Compta</span><span>Contrats</span></div>
+<h3>Zéro paperasse</h3>
+<p>Facturation, relances, contrats clients, déclarations : WEPLY gère. Vous recevez un compte d'activité clair chaque mois.</p>
+</div>
+
+<div class="card c-2 darkc rv d2">
+<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="big"><span class="count" data-to="4">4</span> %</span><span style="color:#A9B4C6">plafonnés à 390 €/mois</span></div>
+<h3>Des frais lisibles</h3>
+<p>Au-delà de 9 750 € de CA mensuel, vous payez 390 €, quoi qu'il arrive. Aucun frais caché derrière un pourcentage de « rendement ».</p>
+</div>
+
+<div class="card c-3 rv">
+<div class="vis" style="flex-direction:row;align-items:center;gap:14px">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>
+<div style="display:flex;flex-direction:column;gap:2px"><b>Dossier de prêt immobilier</b><span style="color:#4A5466;font-size:14px">CDI + 3 bulletins de paie</span></div>
+<span style="margin-left:auto;padding:6px 10px;border-radius:7px;background:#E3F7EE;color:#0B6B4A;font-weight:600;font-size:13px">Prêt à envoyer</span>
+</div>
+<h3>Un dossier que les banques connaissent</h3>
+<p>Un CDI et des bulletins de paie qui reflètent votre vrai revenu : le format attendu pour un prêt ou une location.</p>
+</div>
+
+<div class="card c-3 rv d1">
+<div class="timeline">
+<div><i></i><span style="flex:1">Diagnostic en visio</span><span style="color:#4A5466">Jour 1</span></div>
+<div><i></i><span style="flex:1">Contrats signés en ligne</span><span style="color:#4A5466">Jour 2</span></div>
+<div class="now"><i></i><span style="flex:1;font-weight:600">Vous démarrez votre mission</span><span style="font-weight:600">Jour 3</span></div>
+</div>
+<h3>Démarrage en 48 h</h3>
+<p>Vous avez signé votre mission ? On met en place le contrat client et votre contrat de travail tout de suite.</p>
+</div>
+
+</div>
+</section>
+
+<section class="showcase dark dark-sec" id="espace">
+<div class="glowball" aria-hidden="true"></div>
+<div class="sec-head">
+<span class="eyebrow rv">Votre espace</span>
+<h2 class="h2 rv d1">Tout votre portage, sur un seul écran</h2>
+<p class="lead rv d2">Chiffre d'affaires, salaire, frais, cotisations : vous voyez où va chaque euro, chaque mois.</p>
+</div>
+<div class="mock rv" id="mock" role="img" aria-label="Aperçu de l'espace consultant WEPLY : chiffre d'affaires, salaire, frais et cotisations du mois">
+<div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.weply.eu / compte-activité</span></div>
+<div class="mock-body" aria-hidden="true">
+<div class="mock-side">
+<div style="display:flex;align-items:center;gap:10px;padding:6px 12px 16px;font-weight:700"><svg width="22" height="22" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0E1726"/><path d="M8 11l3.5 11L16 13l4.5 9L24 11" fill="none" stroke="#7B93FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>WEPLY</div>
+<a class="on">Compte d'activité</a><a>Bulletins de paie</a><a>Factures clients</a><a>Notes de frais</a><a>Mes droits</a><a>Documents</a>
+</div>
+<div class="mock-main">
+<div style="display:flex;justify-content:space-between;align-items:center;color:#0E1726"><b style="font-size:18px">Décembre</b><span style="padding:6px 12px;border-radius:8px;background:#E3F7EE;color:#0B6B4A;font-size:13px;font-weight:600">Mission en cours</span></div>
+<div class="kpis">
+<div class="kpi"><small>CA facturé</small><b>9 900 €</b><em>18 jours</em></div>
+<div class="kpi"><small>Frais WEPLY</small><b>390 €</b><em>plafond atteint</em></div>
+<div class="kpi"><small>Salaire brut</small><b>6 559 €</b><em>100 % cotisé</em></div>
+<div class="kpi"><small>Net versé</small><b>5 116 €</b><em>le 30/12</em></div>
+</div>
+<div class="chart">
+<div class="chart-head">Salaire net versé<span>12 derniers mois</span></div>
+<div class="bars" id="bars"><div data-h="62"></div><div data-h="70"></div><div data-h="66"></div><div data-h="74"></div><div data-h="48"></div><div data-h="78"></div><div data-h="80"></div><div data-h="72"></div><div data-h="84"></div><div data-h="82"></div><div data-h="88"></div><div class="cur" data-h="86"></div></div>
+<div class="months"><span>Jan</span><span>Fév</span><span>Mar</span><span>Avr</span><span>Mai</span><span>Juin</span><span>Juil</span><span>Août</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Déc</span></div>
+</div>
+</div>
+</div>
+<div class="notif" aria-hidden="true"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><small>Facture client</small><b>Payée, 11 880 € TTC</b></span></div>
+</div>
+<p class="small rv" style="text-align:center;margin-top:28px;color:#8A96AD">Illustration de l'espace consultant, montants d'exemple.</p>
+</section>
+
+<section class="sec">
+<div class="example rv">
+<div class="ex-l">
+<span class="tag">Exemple calculé, pas un témoignage</span>
+<h2 style="font-size:clamp(26px,3vw,38px);line-height:1.1;font-weight:700">Développeur back-end, 600 € par jour, 18 jours par mois</h2>
+<p class="lead" style="font-size:17px">Même revenu affiché, deux contrats différents. La différence se voit le jour où la mission s'arrête.</p>
+<div class="mini">
+<div><small>Chiffre d'affaires</small><b>10 800 €</b></div>
+<div><small>Net estimé chez WEPLY</small><b>≈ 5 600 €</b></div>
+</div>
+</div>
+<div class="ex-r">
+<span style="font-weight:600">Allocation chômage indicative si la mission s'arrête</span>
+<div class="versus">
+<div class="vs-row"><div><span>Avec WEPLY, tout est salaire</span><b style="color:#2F49C8">≈ 4 000 €/mois</b></div><div class="vs-track"><div class="vs-fill grow" data-w="100%" style="background:linear-gradient(90deg,#7B93FF,#B79BFF)"></div></div></div>
+<div class="vs-row"><div><span style="color:#4A5466">Salaire de base de 3 000 € + bénéfices</span><b>≈ 1 700 €/mois</b></div><div class="vs-track"><div class="vs-fill grow" data-w="42%" style="background:#8A93A3"></div></div></div>
+</div>
+<p class="small">Soit environ 2 300 € de moins chaque mois de chômage. Ordre de grandeur, règles France Travail avant dégressivité.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" id="comparatif" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<div class="sec-head">
+<span class="eyebrow rv">Comparatif</span>
+<h2 class="h2 rv d1">« Jusqu'à 72 % » : ce que le chiffre ne dit pas</h2>
+<p class="lead rv d2">Certaines offres combinent un petit salaire et une part de bénéfices versée à part. Le net affiché monte, mais une partie de votre revenu sort du contrat de travail. Ligne par ligne :</p>
+</div>
+<div class="tbl rv">
+<table>
+<thead><tr><th scope="col" style="width:26%"></th><th scope="col" class="us">Portage WEPLY</th><th scope="col">Salaire de base + bénéfices</th><th scope="col">Micro ou SASU</th></tr></thead>
 <tbody>
-<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Plafond de chiffre d'affaires</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Aucun</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Oui</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Aucun</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Comptabilité et déclarations</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Aucune</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Allégées</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Complètes, expert-comptable</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Assurance chômage</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Oui</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Non</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Non</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Retraite</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Régime salarié, cadre</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Faible</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">Selon votre rémunération</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 16px 20px; border-bottom: 1px solid #E4E7EC; font-weight: 500">Mutuelle et prévoyance</th><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; background: #EEF6F2; font-weight: 600">Incluses</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">À votre charge</td><td style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC">À votre charge</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 16px 20px; font-weight: 500">Contrat de travail et bulletins</th><td style="padding: 16px 20px; background: #EEF6F2; font-weight: 600">Oui</td><td style="padding: 16px 20px">Non</td><td style="padding: 16px 20px">Non</td></tr>
+<tr><th scope="row">Cadre juridique</th><td class="us">Portage salarial, Code du travail</td><td>Contrat de travail + statut d'associé, souvent via une société étrangère</td><td>Indépendant</td></tr>
+<tr><th scope="row">Part du revenu garantie par contrat</th><td class="us">100 %</td><td>Le salaire de base, le reste selon les résultats</td><td>Ce que vous vous versez</td></tr>
+<tr><th scope="row">Base de calcul du chômage</th><td class="us">Tout votre salaire</td><td>Le salaire de base seulement</td><td>Aucune</td></tr>
+<tr><th scope="row">Retraite</th><td class="us">Régime cadre, sur tout le salaire</td><td>Sur le salaire de base</td><td>Faible, selon ce que vous cotisez</td></tr>
+<tr><th scope="row">Garantie financière légale</th><td class="us">Oui, obligatoire</td><td>À vérifier dans le contrat</td><td>Non</td></tr>
+<tr><th scope="row">Risque de redressement</th><td class="us">Porté par WEPLY</td><td>À vérifier : qui paie si l'URSSAF requalifie ?</td><td>Le vôtre</td></tr>
+<tr><th scope="row">Comptabilité et déclarations</th><td class="us">Aucune</td><td>Déclaration de la part de bénéfices à prévoir</td><td>À votre charge</td></tr>
 </tbody>
 </table>
 </div>
 </section>
 
-<section id="tarif" style="padding: 80px 6%; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.15">Un tarif simple, plafonné</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #475467">Plus vous facturez, moins le portage vous coûte en proportion : au-delà de 9 750 € de chiffre d'affaires mensuel, vous payez 390 €, quoi qu'il arrive.</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #475467">Pas de frais d'entrée, pas de frais de sortie, pas d'engagement de durée.</p>
+<section class="sec">
+<div class="sec-head">
+<span class="eyebrow rv">Pour qui</span>
+<h2 class="h2 rv d1">Vous vous reconnaissez ?</h2>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; border: 2px solid #0B6B4A; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 15px; font-weight: 600; color: #0B6B4A">Portage CDI</span>
-<div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 700">4 %</span><span style="color: #475467">du CA HT</span></div>
-<span style="font-weight: 600">Plafonnés à 390 € par mois</span>
-</div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: #344054">
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Contrat de travail et bulletins de paie</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Contrat commercial avec votre client</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Facturation et relances</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Mutuelle et prévoyance d'entreprise</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Frais professionnels remboursés</li>
-<li style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Compte d'activité détaillé chaque mois</li>
-</ul>
-<a href="#rdv" style="display: block; text-align: center; padding: 16px 24px; background: #0B6B4A; color: #ffffff; border-radius: 8px; font-weight: 600; font-size: 17px; text-decoration: none">Réserver mon diagnostic</a>
+<div class="who">
+<div class="card rv"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><span class="label">Salarié aujourd'hui</span><h3 style="font-size:21px;line-height:1.25">Vous quittez un CDI pour votre première mission</h3><p>Vous continuez à cotiser au chômage sur tout votre salaire. Si la mission s'arrête, vous n'êtes pas à découvert.</p></div>
+<div class="card rv d1"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></div><span class="label">Projet immobilier</span><h3 style="font-size:21px;line-height:1.25">Vous voulez emprunter ou louer</h3><p>Des bulletins de paie qui montrent votre vrai revenu, pas un salaire de base réduit.</p></div>
+<div class="card rv d2"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></div><span class="label">Famille</span><h3 style="font-size:21px;line-height:1.25">Vous voulez une protection sans zone grise</h3><p>Prévoyance, arrêt maladie, retraite : calculés sur votre revenu réel, dans un cadre que la loi encadre.</p></div>
+<div class="card rv d3"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F49C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><span class="label">Micro ou SASU</span><h3 style="font-size:21px;line-height:1.25">Plafond atteint ou gestion trop lourde</h3><p>Plus de plafond, plus de bilans ni d'expert-comptable : une seule facture à suivre, et un salaire.</p></div>
 </div>
 </section>
 
-<section style="padding: 80px 6%; background: #0E1B2C; color: #ffffff; display: flex; flex-direction: column; gap: 40px">
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px)">Comment ça marche</h2>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #7FD6B4">1</span><h3 style="margin: 0; font-size: 21px">Diagnostic de 30 minutes</h3><p style="margin: 0; line-height: 1.55; color: #D0D5DD">En visio. Statut actuel, TJM, clients, projets : on fait le point sur votre situation.</p></li>
-<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #7FD6B4">2</span><h3 style="margin: 0; font-size: 21px">Simulation écrite</h3><p style="margin: 0; line-height: 1.55; color: #D0D5DD">Vous recevez votre net estimé, les hypothèses de calcul et le détail des frais.</p></li>
-<li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; color: #7FD6B4">3</span><h3 style="margin: 0; font-size: 21px">Signature et démarrage</h3><p style="margin: 0; line-height: 1.55; color: #D0D5DD">Contrat de travail et contrat client signés à distance. Vous démarrez votre mission, on s'occupe du reste.</p></li>
+<section class="sec dark dark-sec">
+<div class="glowball" aria-hidden="true" style="left:-220px;right:auto;top:auto;bottom:-300px"></div>
+<div class="qs">
+<div class="qs-l">
+<span class="eyebrow rv">Avant de signer, où que ce soit</span>
+<h2 class="h2 rv d1">Les 5 questions à poser à votre société de portage</h2>
+<p class="lead rv d2">Si une réponse est floue, demandez-la par écrit. Chez WEPLY, elles sont toutes dans le contrat.</p>
+</div>
+<ol>
+<li class="rv">Mon salaire couvre-t-il 100 % de ce que je touche ?</li>
+<li class="rv d1">Une partie de mon revenu dépend-elle d'une décision que je ne contrôle pas ?</li>
+<li class="rv d2">Sur quel montant sont calculés mon chômage et ma retraite ?</li>
+<li class="rv d3">Qui paie si l'URSSAF ou le fisc contestent le montage ?</li>
+<li class="rv d4">Quels frais s'ajoutent au pourcentage annoncé ?</li>
 </ol>
-</section>
-
-<section id="faq" style="padding: 80px 6%; display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px)">Questions fréquentes</h2>
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px">
-<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Qui peut passer en portage ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Toute personne qui trouve elle-même ses clients et justifie d'un Bac +2 ou de trois ans d'expérience dans son métier. C'est le cas de la grande majorité des freelances IT.</p></details>
-<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Combien ça coûte ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">4 % de votre chiffre d'affaires HT, plafonnés à 390 € par mois. Aucun frais d'entrée ni de sortie, aucun engagement de durée.</p></details>
-<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Est-ce que vous trouvez les missions ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Non. Vous négociez votre mission et votre tarif directement avec votre client. WEPLY porte le contrat, la facturation et votre salaire.</p></details>
-<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Puis-je garder ma micro-entreprise ou ma SASU ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Oui, le portage peut se cumuler avec un autre statut, par exemple pour la part d'activité qui dépasse le plafond de la micro. On regarde ensemble pendant le diagnostic si le cumul a du sens dans votre cas.</p></details>
-<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Mon salaire est-il garanti ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">La loi impose à toute société de portage une garantie financière qui couvre les salaires et les cotisations en cas de défaillance.</p></details>
-<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Que se passe-t-il entre deux missions ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Vous restez rattaché à WEPLY sans frais tant que vous ne facturez pas. Selon votre contrat, vous pouvez aussi ouvrir des droits au chômage.</p></details>
-<details style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px 24px"><summary style="cursor: pointer; font-weight: 600; font-size: 18px; padding: 4px 0">Puis-je partir quand je veux ?</summary><p style="margin: 12px 0 0; line-height: 1.6; color: #475467">Oui. Il n'y a ni durée minimale ni frais de sortie.</p></details>
 </div>
 </section>
 
-<section id="rdv" style="padding: 80px 6%; background: #0E1B2C; color: #ffffff; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px)">Réservez votre diagnostic gratuit</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #D0D5DD">30 minutes en visio, sans engagement. Vous repartez avec une simulation écrite de votre net.</p>
+<section class="sec" id="tarif">
+<div class="price">
+<div class="price-l">
+<span class="eyebrow rv">Tarif</span>
+<h2 class="h2 rv d1">Un seul tarif, plafonné</h2>
+<p class="lead rv d2">Plus vous facturez, moins le portage vous coûte en proportion. Pas de frais d'entrée, pas de frais de sortie, pas d'engagement de durée.</p>
+<div class="ref rv d3">
+<span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7"/><path d="M19 14v6M16 17h6"/></svg></span>
+<span style="display:flex;flex-direction:column;gap:2px"><b>Recommandez un freelance</b><span style="color:#4A5466;line-height:1.5">100 € par mois pour vous, tant qu'il est porté chez WEPLY.</span></span>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; background: #ffffff; color: #101828; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-size: 20px">Ce que vous recevez</h3>
-<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5; color: #344054"><li>Un échange de 30 minutes en visio</li><li>Votre net estimé, par écrit, avec les hypothèses de calcul</li><li>Le détail des frais : 4 %, plafonnés à 390 € par mois</li></ul>
-<a href="https://calendly.com/rh-pikkers/diagnostic-freelance-it-weply?utm_source=landing-weply" style="display: block; text-align: center; padding: 16px 24px; background: #0B6B4A; color: #ffffff; border-radius: 8px; font-weight: 600; font-size: 17px; text-decoration: none">Choisir mon créneau</a>
-<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #475467">Vous laissez vos coordonnées sur la page de réservation. Elles servent uniquement à préparer le rendez-vous.</p>
+</div>
+<div class="price-card rv d2">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:15px;font-weight:600;color:#2F49C8">Portage CDI</span>
+<div class="p"><b>4 %</b><span style="color:#4A5466">du CA HT</span></div>
+<span style="font-weight:600">Plafonnés à 390 € par mois</span>
+</div>
+<ul class="plist">
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>CDI de portage et bulletins de paie</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Contrat commercial avec votre client</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Facturation et relances</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mutuelle et prévoyance d'entreprise</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Frais professionnels remboursés</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Compte d'activité détaillé chaque mois</li>
+</ul>
+<a class="btn btn-primary" href="#rdv" style="width:100%">Réserver mon diagnostic</a>
+</div>
 </div>
 </section>
 
-<footer style="padding: 32px 6%; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 14px; color: #475467">
-<span>WEPLY SAS · 66 avenue des Champs-Élysées, 75008 Paris · SIREN 944 952 472</span>
-<a href="mailto:contact@weply.eu">contact@weply.eu</a>
-<a href="mentions-legales.html">Mentions légales et confidentialité</a>
+<section class="sec" id="faq" style="background:#fff;border-top:1px solid var(--line)">
+<div class="faq">
+<div class="faq-l">
+<span class="eyebrow rv">FAQ</span>
+<h2 class="h2 rv d1">Questions fréquentes</h2>
+</div>
+<div class="faq-r">
+<details class="rv"><summary>Pourquoi d'autres affichent un net plus élevé ?<span class="pm" aria-hidden="true">+</span></summary><p>Parce qu'une partie du revenu y est versée hors salaire, comme part de bénéfices. Elle ne cotise pas, donc le net monte, mais vos droits au chômage et à la retraite sont calculés sur le salaire de base seulement. Chez WEPLY, tout est salaire.</p></details>
+<details class="rv"><summary>Qui peut passer en portage ?<span class="pm" aria-hidden="true">+</span></summary><p>Toute personne qui trouve elle-même ses clients et justifie d'un Bac +2 ou de trois ans d'expérience dans son métier. C'est le cas de la grande majorité des freelances IT.</p></details>
+<details class="rv"><summary>Combien ça coûte ?<span class="pm" aria-hidden="true">+</span></summary><p>4 % de votre chiffre d'affaires HT, plafonnés à 390 € par mois. Aucun frais d'entrée ni de sortie, aucun engagement de durée.</p></details>
+<details class="rv"><summary>Est-ce que vous trouvez les missions ?<span class="pm" aria-hidden="true">+</span></summary><p>Non. Vous négociez votre mission et votre tarif directement avec votre client. WEPLY porte le contrat, la facturation et votre salaire.</p></details>
+<details class="rv"><summary>Mon salaire est-il garanti ?<span class="pm" aria-hidden="true">+</span></summary><p>La loi impose à toute société de portage une garantie financière qui couvre les salaires et les cotisations en cas de défaillance. WEPLY en dispose.</p></details>
+<details class="rv"><summary>Que se passe-t-il entre deux missions ?<span class="pm" aria-hidden="true">+</span></summary><p>Vous restez rattaché à WEPLY sans frais tant que vous ne facturez pas. Selon votre contrat, vous pouvez ouvrir des droits au chômage, calculés sur l'ensemble de vos salaires.</p></details>
+<details class="rv"><summary>Puis-je garder ma micro-entreprise ou ma SASU ?<span class="pm" aria-hidden="true">+</span></summary><p>Oui, le portage peut se cumuler avec un autre statut. On regarde ensemble pendant le diagnostic si le cumul a du sens dans votre cas.</p></details>
+<details class="rv"><summary>Comment fonctionne le parrainage ?<span class="pm" aria-hidden="true">+</span></summary><p>Vous recommandez un freelance qui rejoint WEPLY : vous touchez 100 € par mois tant qu'il reste porté chez nous.</p></details>
+<details class="rv"><summary>Puis-je partir quand je veux ?<span class="pm" aria-hidden="true">+</span></summary><p>Oui. Il n'y a ni durée minimale ni frais de sortie.</p></details>
+</div>
+</div>
+</section>
+
+<section class="sec dark dark-sec" id="rdv">
+<div class="glowball" aria-hidden="true"></div>
+<div class="rdv">
+<div class="rdv-l">
+<h2 class="rv">Savoir ce que vous gagnez vraiment. <span class="grad">Et ce que vous gardez si tout s'arrête.</span></h2>
+<p class="lead rv d1">30 minutes en visio, sans engagement. Vous repartez avec une simulation écrite de votre net et de vos droits.</p>
+</div>
+<div class="rdv-card rv d2">
+<h3 style="font-size:21px">Ce que vous recevez</h3>
+<ul>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Un échange de 30 minutes en visio</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Votre net estimé, par écrit, avec les hypothèses de calcul</li>
+<li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E8ECFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#2F49C8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vos droits chômage et retraite, comparés à votre statut actuel</li>
+</ul>
+<a class="btn btn-primary" style="width:100%" href="https://calendly.com/rh-pikkers/diagnostic-freelance-it-weply?utm_source=weply.eu&amp;utm_medium=site">Choisir mon créneau</a>
+<p class="small">Vous laissez vos coordonnées sur la page de réservation. Elles servent uniquement à préparer le rendez-vous.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<span style="display:flex;align-items:center;gap:10px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0E1726"/><path d="M8 11l3.5 11L16 13l4.5 9L24 11" fill="none" stroke="#7B93FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>WEPLY SAS · 66 avenue des Champs-Élysées, 75008 Paris · SIREN 944 952 472</span>
+<span style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="mailto:contact@weply.eu">contact@weply.eu</a><a href="mentions-legales.html">Mentions légales et confidentialité</a></span>
 </footer>
 
-</div>
 <script>
 (function(){
-  function fmt(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
-  var t=document.getElementById('tjm'), j=document.getElementById('jours');
-  function set(id,v){document.getElementById(id).textContent=v;}
-  function up(){
-    var tjm=+t.value, jours=+j.value, ca=tjm*jours, frais=Math.min(ca*0.04,390);
-    set('tjmLabel',fmt(tjm)); set('joursLabel',jours+' jours'); set('caLabel',fmt(ca));
-    set('fraisLabel',fmt(frais)); set('netLabel',fmt(ca*0.5)+' à '+fmt(ca*0.55));
-  }
-  t.addEventListener('input',up); j.addEventListener('input',up); up();
+document.body.classList.remove('no-js');
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* en-tête */
+var hdr=document.getElementById('hdr');
+function onScroll(){hdr.classList.toggle('scrolled',window.scrollY>10);}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* simulateur */
+var t=document.getElementById('tjm'),j=document.getElementById('jours'),bb=document.getElementById('baseBar');
+function f(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
+function are(b){var s=b*12/365,a=Math.max(0.404*s+13.18,0.57*s);a=Math.min(a,0.75*s,280);return a*30;}
+function set(k,v){var els=document.querySelectorAll('[data-v="'+k+'"]');for(var i=0;i<els.length;i++)els[i].textContent=v;}
+function pct(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');}
+function up(){
+  var tjm=+t.value,jo=+j.value,ca=tjm*jo,fr=Math.min(ca*0.04,390),brut=(ca-fr)/1.45,net=brut*0.78,aw=are(brut),ab=are(Math.min(3000,brut));
+  set('tjm',f(tjm));set('jours',jo+' jours');set('ca',f(ca));set('frais',f(fr));set('brut',f(brut));set('net','≈ '+f(net));
+  set('arew','≈ '+f(aw)+'/mois');set('areb','≈ '+f(ab)+'/mois');
+  bb.style.width=Math.max(8,Math.round(ab/aw*100))+'%';pct(t);pct(j);
+}
+t.addEventListener('input',up);j.addEventListener('input',up);up();
+
+/* apparitions au défilement */
+var grows=[].slice.call(document.querySelectorAll('.grow'));
+var bars=[].slice.call(document.querySelectorAll('#bars div'));
+function reveal(el){
+  el.classList.add('in');
+  [].slice.call(el.querySelectorAll('.grow')).forEach(function(g){g.style.width=g.getAttribute('data-w');});
+  if(el.id==='mock'){bars.forEach(function(b,i){setTimeout(function(){b.style.height=b.getAttribute('data-h')+'%';},reduce?0:120+i*60);});}
+}
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e);});
+}else{els.forEach(reveal);}
+
+/* halo qui suit la souris sur les cartes */
+[].slice.call(document.querySelectorAll('.card')).forEach(function(c){
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+});
 })();
 </script>
 </body>
