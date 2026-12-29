@@ -97,8 +97,8 @@ summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}a{color:
 {
 // Tarif WEPLY : changer ces deux valeurs suffit.
 const TARIF={taux:4,plafond:249};
-// Offre de lancement : mettre null quand les 5 places sont prises.
-const LANCEMENT={taux:2,plafond:99,places:5,mois:12};
+// Offre de bienvenue : mettre null après le 31 mars 2027.
+const BIENVENUE={taux:2,plafond:99,mois:12,fin:'31 mars 2027'};
 const MICRO={taux:25.8,seuil:83600},P={pmss:4075,smicAn:21876.40,at:1,prev:1.5,mut:30},MIN=2517;
 const $=i=>document.getElementById(i),eur=n=>(Math.round(n/10)*10).toLocaleString('fr-FR')+' €';
 const gestion=ca=>Math.min(ca*TARIF.taux/100,TARIF.plafond);
@@ -157,7 +157,7 @@ $('svg').addEventListener('pointerleave',()=>{$('tip').style.display='none';$('c
 for(const i of['ca','fr']){$(i).addEventListener('input',()=>{$(i+'2').value=$(i).value;maj()});$(i+'2').addEventListener('input',()=>{$(i).value=$(i+'2').value;maj()})}
 for(const i of['ca','fr','mo'])$(i).addEventListener('change',()=>{$(i).value=i=='mo'?Math.round(clamp($(i))):clamp($(i));maj()});
 $('mo').addEventListener('input',maj);$('ir').addEventListener('input',maj);
-$('tarif').textContent=`Frais de gestion de ${TARIF.taux} % du chiffre d’affaires HT, plafonnés à ${TARIF.plafond} € HT par mois.`+(LANCEMENT?` Offre de lancement pour nos ${LANCEMENT.places} premiers consultants : ${LANCEMENT.taux} %, plafonnés à ${LANCEMENT.plafond} € HT par mois pendant ${LANCEMENT.mois} mois, puis tarif normal. Les calculs de cette page utilisent le tarif normal.`:'');
+$('tarif').textContent=`Frais de gestion de ${TARIF.taux} % du chiffre d’affaires HT, plafonnés à ${TARIF.plafond} € HT par mois.`+(BIENVENUE?` Offre de bienvenue pour tout contrat signé avant le ${BIENVENUE.fin} : ${BIENVENUE.taux} %, plafonnés à ${BIENVENUE.plafond} € HT par mois pendant ${BIENVENUE.mois} mois, puis tarif normal. Les calculs de cette page utilisent le tarif normal.`:'');
 maj();const ro=new ResizeObserver(trace);ro.observe($('plot'));
 window.__calc=calc;window.__eg=egalite;
 }
