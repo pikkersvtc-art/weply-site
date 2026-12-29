@@ -130,7 +130,7 @@ function maj(){
   const q=egalite(ca,mo,ir);
   $('even').textContent=d>=50&&q?`Pour que le portage passe devant, il faudrait environ ${eur(q)} de frais réels par mois.`:'';
   $('low').textContent=r.brut<MIN?`Salaire brut estimé : ${eur(r.brut)}. Service Public indiquait en 2026 un minimum de 2 517 € brut par mois à temps plein en portage. En dessous, le portage peut être impossible ou limité à un temps partiel.`:'';
-  $('det').textContent=`Portage : ${Math.round(gestion(ca)).toLocaleString('fr-FR')} € de frais WEPLY, ${eur(r.brut)} de salaire brut${fr?`, ${eur(fr)} de frais remboursés`:''}. Micro : ${eur(ca*MICRO.taux/100)} de cotisations.`;
+  $('det').textContent=`Portage : ${Math.round(gestion(ca)).toLocaleString('fr-FR')} € HT de frais WEPLY, ${eur(r.brut)} de salaire brut${fr?`, ${eur(fr)} de frais remboursés`:''}. Micro : ${eur(ca*MICRO.taux/100)} de cotisations.`;
   $('cl').textContent=`Avec ${eur(fr)} de frais par mois et ${mo} mois facturés. En pointillé, la micro dépasse son plafond annuel.`;
   $('tb').innerHTML=[3000,4500,6000,7500,9000,12000].map(c=>{const x=calc(c,fr,mo,ir);return`<tr><td>${eur(c)}</td><td>${eur(x.m)}${c*mo>MICRO.seuil?' *':''}</td><td>${eur(x.p)}</td><td>${eur(x.m-x.p)}</td></tr>`}).join('')+'<tr><td colspan="4">* Au-dessus du plafond annuel de la micro. Écart positif : la micro laisse plus.</td></tr>';
   trace();
@@ -157,7 +157,7 @@ $('svg').addEventListener('pointerleave',()=>{$('tip').style.display='none';$('c
 for(const i of['ca','fr']){$(i).addEventListener('input',()=>{$(i+'2').value=$(i).value;maj()});$(i+'2').addEventListener('input',()=>{$(i).value=$(i+'2').value;maj()})}
 for(const i of['ca','fr','mo'])$(i).addEventListener('change',()=>{$(i).value=i=='mo'?Math.round(clamp($(i))):clamp($(i));maj()});
 $('mo').addEventListener('input',maj);$('ir').addEventListener('input',maj);
-$('tarif').textContent=`Frais de gestion de ${TARIF.taux} % du chiffre d’affaires HT, plafonnés à ${TARIF.plafond} € par mois.`+(LANCEMENT?` Offre de lancement pour nos ${LANCEMENT.places} premiers consultants : ${LANCEMENT.taux} %, plafonnés à ${LANCEMENT.plafond} € HT par mois pendant ${LANCEMENT.mois} mois, puis tarif normal. Les calculs de cette page utilisent le tarif normal.`:'');
+$('tarif').textContent=`Frais de gestion de ${TARIF.taux} % du chiffre d’affaires HT, plafonnés à ${TARIF.plafond} € HT par mois.`+(LANCEMENT?` Offre de lancement pour nos ${LANCEMENT.places} premiers consultants : ${LANCEMENT.taux} %, plafonnés à ${LANCEMENT.plafond} € HT par mois pendant ${LANCEMENT.mois} mois, puis tarif normal. Les calculs de cette page utilisent le tarif normal.`:'');
 maj();const ro=new ResizeObserver(trace);ro.observe($('plot'));
 window.__calc=calc;window.__eg=egalite;
 }
