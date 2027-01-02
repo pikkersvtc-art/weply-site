@@ -313,7 +313,7 @@ function up(){
 var tjm=+t.value,jo=+j.value,ca=tjm*jo;dp.max=Math.min(1500,Math.floor(ca*.3/50)*50);var dep=+dp.value,fr=Math.min(ca*TAUX,PLAFOND),brut=brutDe(ca-fr-dep),net=paie(brut).net,
 frl=Math.min(ca*.02,99),brutl=brutDe(ca-frl-dep),netl=paie(brutl).net,aw=are(brut),ab=are(Math.min(3000,brut));
 set('tjm',f(tjm));set('jours',jo+' jours');set('ca',f(ca));set('frais',f(fr)+' HT');set('brut',f(brut));set('net','≈ '+f(net+dep));set('dep',f(dep));document.getElementById('depRow').hidden=!dep;
-set('netlab',dep?'Versé sur votre compte, estimé avant impôt sur le revenu':'Net mensuel estimé, avant impôt sur le revenu');set('netmot',dep?'sur votre compte':'net');
+set('netlab',dep?'Net et frais remboursés, estimés avant impôt sur le revenu':'Net mensuel estimé, avant impôt sur le revenu');set('netmot',dep?'net et frais remboursés':'net');
 var cot=ca-frl-dep-netl;set('fraisl',f(frl)+' HT');set('netl','≈ '+f(netl+dep));set('netl2',f(netl));set('cot',f(cot));
 ['b1','b2','b3'].forEach(function(id,i){var v=[netl+dep,cot,frl],d=[0,netl+dep,ca-frl][i]/ca*100,e=document.getElementById(id);e.setAttribute('stroke-dasharray',(v[i]/ca*100)+' 200');e.setAttribute('stroke-dashoffset',-d);});set('part',Math.round((netl+dep)/ca*100)+' %');
 /* minimum du portage, convention collective art. 21.3 : 69 % du plafond 2017 (3 269 €), par jour travaillé */
@@ -340,13 +340,13 @@ if(mt)document.getElementById('simulateur').scrollIntoView();
 up();
 var sb=document.getElementById('share');
 sb.addEventListener('click',function(){var u='https://weply.eu/#tjm='+t.value+'&jours='+j.value+(+dp.value?'&frais='+dp.value:'')+(me.value?'&metier='+me.value:''),ok=function(){sb.textContent='Lien copié';setTimeout(function(){sb.textContent='Partager ce calcul';},2500);};
-if(navigator.share)navigator.share({title:'Ma simulation de paie WEPLY',text:t.value+' € par jour, '+j.value+' jours : '+document.querySelector('[data-v="netl"]').textContent+' '+(+dp.value?'versés sur mon compte':'net')+' par mois, estimation avant impôt.',url:u}).catch(function(){});
+if(navigator.share)navigator.share({title:'Ma simulation de paie WEPLY',text:t.value+' € par jour, '+j.value+' jours : '+document.querySelector('[data-v="netl"]').textContent+' '+(+dp.value?'net et frais remboursés':'net')+' par mois, estimation avant impôt.',url:u}).catch(function(){});
 else if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('Lien à copier',u);});else prompt('Lien à copier',u);});
 
 /* simulation PDF, créée sur l'appareil ; seul un compteur de téléchargements est appelé */
 var pb=document.getElementById('pdf'),ps=document.getElementById('pdfs'),lib;
 function js(u){return new Promise(function(ok,ko){var e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ko;document.head.appendChild(e);});}
-function libs(){if(!lib){lib=Promise.all([js('/jspdf.umd.min.js?v=4.2.1'),js('/simulation-pdf.js?v=1')]);lib.catch(function(){lib=null;});}return lib;}
+function libs(){if(!lib){lib=Promise.all([js('/jspdf.umd.min.js?v=4.2.1'),js('/simulation-pdf.js?v=2')]);lib.catch(function(){lib=null;});}return lib;}
 document.getElementById('slip').addEventListener('pointerdown',function(){libs().catch(function(){});},{once:true});
 pb.addEventListener('click',function(){pb.disabled=true;ps.textContent='Préparation du PDF…';
 libs().then(function(){var o=me.options[me.selectedIndex];sim.metier=me.value&&me.value!=='autre'?o.text:'';sim.date=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
